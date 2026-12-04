@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Follderët e Servisit • VOLTIX</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Diagonal VOLTIX Watermark Background -->
+  <div class="watermark-bg" id="watermarkBg" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-box">V</div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Follderët e Servisit</h1>
+            <span class="badge-voltix">VOLTIX</span>
+          </div>
+          <p class="subtitle">Ruajtje lokale aktive</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="exportJsonBtn" class="btn btn-outline">Eksporto JSON</button>
+        <button id="importJsonBtn" class="btn btn-outline">Importo JSON</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+        <button id="themeToggleBtn" class="btn btn-outline">☀️ Light</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: Folder List / Home View -->
+    <main id="homeView">
+      <section class="search-panel">
+        <input
+          type="text"
+          id="searchInput"
+          class="input-field"
+          placeholder="Search — kërko personin, datën, veturën, kilometrat ose Servis..."
+        />
+        <button id="openCreateFolderBtn" class="btn btn-primary">+ Krijo follder</button>
+      </section>
+
+      <!-- Empty State -->
+      <section id="emptyState" class="empty-state">
+        <h2>Ende nuk ka persona të ruajtur.</h2>
+        <p>Shtypni butonin <strong>+ Krijo follder</strong> për të ruajtur personin e ri.</p>
+      </section>
+
+      <!-- Folder Cards Grid -->
+      <section id="foldersList" class="folders-grid"></section>
+    </main>
+
+    <!-- VIEW 2: Client Folder Detail & History View -->
+    <main id="detailView" class="hidden">
+      <div class="detail-header">
+        <button id="backToFoldersBtn" class="btn btn-outline-blue">← Kthehu te follderët</button>
+        <div class="client-info-right">
+          <h2 id="detailClientName">Arbeni Krasniqi</h2>
+          <p id="detailClientMeta">2026-12-04 • BMW • Seria: 122334</p>
+        </div>
+      </div>
+
+      <!-- History Box -->
+      <section class="card-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Historia e rregullimeve</h3>
+            <p class="muted-text">Vizitat e ruajtura me përmbledhjen <strong>Servis</strong>, kilometrat dhe sendet ekstra.</p>
+          </div>
+          <span id="visitCountBadge" class="pill-badge">0 vizita</span>
+        </div>
+
+        <div id="visitsContainer" class="visits-list"></div>
+      </section>
+
+      <!-- Bottom Callout to Register New Service -->
+      <section class="new-service-banner">
+        <div>
+          <h3>Servis i ri pas disa kohe</h3>
+          <p class="muted-text">
+            Regjistroni <strong>Servis</strong> (Vaj, Filteri i ajrit, Filteri i kabinës, Filteri i vajit, Filteri i naftës) ose <strong>Tjetër send ekstra</strong>.
+          </p>
+        </div>
+        <button id="openServiceModalBtn" class="btn btn-primary">+ Regjistro servis të ri</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: Create New Folder (Person / Vehicle) -->
+  <div id="folderModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Krijo follder të ri</h3>
+        <button class="close-btn" id="closeFolderModalBtn">&times;</button>
+      </div>
+      <form id="createFolderForm" class="modal-body">
+        <label class="form-label">
+          Emri dhe Mbiemri
+          <input type="text" id="clientNameInput" class="input-field" placeholder="p.sh. Arbeni Krasniqi" required />
+        </label>
+        <label class="form-label">
+          Vetura
+          <input type="text" id="clientCarInput" class="input-field" placeholder="p.sh. BMW" required />
+        </label>
+        <label class="form-label">
+          Numri i shasisë / Seria
+          <input type="text" id="clientSerialInput" class="input-field" placeholder="p.sh. 122334" />
+        </label>
+        <label class="form-label">
+          Data e regjistrimit
+          <input type="date" id="clientDateInput" class="input-field" required />
+        </label>
+        <div class="modal-footer">
+          <button type="button" id="cancelFolderBtn" class="btn btn-dark">Anulo</button>
+          <button type="submit" class="btn btn-success">✓ Ruaj follderin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Register New Service -->
+  <div id="serviceModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>Regjistro servis të ri • Servis</h3>
+          <p class="muted-text">Pikat e shënuara përmblidhen nën emrin <strong>Servis</strong>.</p>
+        </div>
+        <span id="checkedCounterBadge" class="pill-badge">✓ 0/5</span>
+      </div>
+
+      <form id="serviceForm" class="modal-body">
+        <div class="top-meta-row">
+          <label class="inline-field">
+            <span>Data e vizitës:</span>
+            <input type="date" id="visitDateInput" class="input-field" required />
+          </label>
+          <label class="inline-field">
+            <span>Kilometrët:</span>
+            <input type="text" id="visitKmInput" class="input-field input-blue-border" placeholder="p.sh. 185000 km" />
+          </label>
+        </div>
+
+        <div class="section-label-blue">SERVIS (5 PIKA ME TIK)</div>
+
+        <!-- 5 Standard Service Items Grid -->
+        <div class="service-items-grid" id="standardItemsGrid"></div>
+
+        <!-- Extra Items Box -->
+        <div class="extra-items-box">
+          <div class="extra-header">
+            <span class="extra-title">TJETËR SEND EKSTRA</span>
+            <span class="muted-text small">Opsional</span>
+          </div>
+
+          <div class="extra-inputs-row">
+            <input type="text" id="extraNameInput" class="input-field" placeholder="P.sh. Frenat, Disku, Amortizatorët..." />
+            <input type="text" id="extraUnitInput" class="input-field" value="copë" placeholder="Njësia" />
+            <input type="date" id="extraDateInput" class="input-field" />
+            <button type="button" id="addExtraItemBtn" class="btn btn-amber">+ Shto</button>
+          </div>
+
+          <div id="extraTagsContainer" class="extra-tags-list"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelServiceBtn" class="btn btn-dark">Anulo</button>
+          <button type="submit" class="btn btn-success">✓ Ruaj servisin e ri</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
