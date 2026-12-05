@@ -762,3 +762,24 @@ body.light-mode .chip-green {
     text-align: left;
   }
 }
+/* Light Mode Fix for Service Checklist Boxes */
+body.light-mode .compact-checklist-box {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+body.light-mode .compact-check-label,
+body.light-mode .compact-check-label span {
+  color: #0f172a;
+}
+
+body.light-mode .oil-grade-input {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+body.light-mode .oil-grade-input::placeholder {
+  color: #64748b;
+}
