@@ -1,14 +1,15 @@
-const STORAGE_KEY = "voltix_service_folders_v1";
+const API_URL = "api.php";
 
 const DEFAULT_SERVICE_ITEMS = [
-  { id: "vaj", name: "Vaj", defaultUnit: "5 litra" },
-  { id: "filter_ajri", name: "Filteri i ajrit", defaultUnit: "1 copë" },
-  { id: "filter_kabine", name: "Filteri i kabinës", defaultUnit: "1 copë" },
-  { id: "filter_vaji", name: "Filteri i vajit", defaultUnit: "1 copë" },
-  { id: "filter_nafte", name: "Filteri i naftës", defaultUnit: "1 copë" }
+  { id: "vaji", name: "Vaji", placeholder: "p.sh. 0W005" },
+  { id: "filter_vajit", name: "Filteri i vajit", placeholder: "" },
+  { id: "filter_ajrit", name: "Filteri i ajrit", placeholder: "" },
+  { id: "filter_naftes", name: "Filteri i naftes", placeholder: "" },
+  { id: "filter_benzines", name: "Filteri i benzines", placeholder: "" },
+  { id: "filter_kabines", name: "Filteri i kabines", placeholder: "" }
 ];
 
-let folders = loadFolders();
+let folders = [];
 let activeFolderId = null;
 let tempExtraItems = [];
 
@@ -28,7 +29,6 @@ const standardItemsGrid = document.getElementById("standardItemsGrid");
 const checkedCounterBadge = document.getElementById("checkedCounterBadge");
 const extraTagsContainer = document.getElementById("extraTagsContainer");
 
-// Initialize Watermark
 function initWatermark() {
   const bg = document.getElementById("watermarkBg");
   bg.innerHTML = Array(90).fill("<span>VOLTIX</span>").join("");
@@ -39,21 +39,34 @@ function getTodayISO() {
 }
 
 function getCurrentTimeHHMM() {
-  const now = new Date();
-  return now.toTimeString().slice(0, 5);
+  return new Date().toTimeString().slice(0, 5);
 }
 
-function loadFolders() {
+// Fetch all data from MySQL via PHP
+async function fetchFoldersFromDB() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
+    const res = await fetch(`${API_URL}?action=get_all`);
+    const data = await res.json();
+    if (Array.isArray(data)) {
+      folders = data;
+      renderFolders();
+      if (activeFolderId) {
+        const current = folders.find((f) => f.id === activeFolderId);
+        if (current) renderVisits(current);
+      }
+    }
+  } catch (err) {
+    console.error("Gabim gjatë ngarkimit nga databaza:", err);
   }
 }
 
-function saveFolders() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(folders));
+async function apiPost(action, payload) {
+  const res = await fetch(`${API_URL}?action=${action}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  return res.json();
 }
 
 // Theme Toggle
@@ -81,19 +94,18 @@ importFileInput.addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = (event) => {
+  reader.onload = async (event) => {
     try {
       const imported = JSON.parse(event.target.result);
       if (Array.isArray(imported)) {
-        folders = imported;
-        saveFolders();
-        renderFolders();
-        alert("Të dhënat u importuan me sukses!");
+        await apiPost("import_json", imported);
+        await fetchFoldersFromDB();
+        alert("Të dhënat u importuan në databazën SQL me sukses!");
       } else {
         alert("Skedari JSON nuk është i vlefshëm.");
       }
     } catch {
-      alert("Gabim gjatë leximit të JSON.");
+      alert("Gabim gjatë importimit të JSON.");
     }
   };
   reader.readAsText(file);
@@ -132,7 +144,7 @@ function renderFolders() {
   emptyState.classList.add("hidden");
 
   if (filtered.length === 0) {
-    foldersList.innerHTML = `<p class="muted-text">Nuk u gjet asnjë rezultat për "${searchInput.value}".</p>`;
+    foldersList.innerHTML = `<p class="muted-text">Nuk u gjet asnjë rezultat për "${escapeHTML(searchInput.value)}".</p>`;
     return;
   }
 
@@ -159,7 +171,7 @@ function renderFolders() {
 
 searchInput.addEventListener("input", renderFolders);
 
-// Create Folder Modal Handlers
+// Create Folder Modal
 document.getElementById("openCreateFolderBtn").addEventListener("click", () => {
   document.getElementById("clientDateInput").value = getTodayISO();
   folderModal.classList.remove("hidden");
@@ -173,29 +185,26 @@ function closeFolderModal() {
 document.getElementById("closeFolderModalBtn").addEventListener("click", closeFolderModal);
 document.getElementById("cancelFolderBtn").addEventListener("click", closeFolderModal);
 
-createFolderForm.addEventListener("submit", (e) => {
+createFolderForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const newFolder = {
-    id: Date.now().toString(),
+  const payload = {
     name: document.getElementById("clientNameInput").value.trim(),
     car: document.getElementById("clientCarInput").value.trim(),
     serial: document.getElementById("clientSerialInput").value.trim(),
-    date: document.getElementById("clientDateInput").value,
-    visits: []
+    date: document.getElementById("clientDateInput").value
   };
-  folders.unshift(newFolder);
-  saveFolders();
+
+  const result = await apiPost("create_folder", payload);
   closeFolderModal();
-  renderFolders();
-  openFolder(newFolder.id);
+  await fetchFoldersFromDB();
+  if (result.id) openFolder(result.id);
 });
 
-window.deleteFolder = function (event, folderId) {
+window.deleteFolder = async function (event, folderId) {
   event.stopPropagation();
   if (!confirm("A jeni i sigurt që doni të fshini këtë follder?")) return;
-  folders = folders.filter((f) => f.id !== folderId);
-  saveFolders();
-  renderFolders();
+  await apiPost("delete_folder", { id: folderId });
+  await fetchFoldersFromDB();
 };
 
 // Open Folder Detail View
@@ -247,7 +256,7 @@ function renderVisits(folder) {
               ${visit.servisItems
                 .map(
                   (item) =>
-                    `<span class="chip-green">✓ <strong>${escapeHTML(item.name)}</strong> (${escapeHTML(item.unit)} • ${escapeHTML(item.date)})</span>`
+                    `<span class="chip-green">✓ <strong>${escapeHTML(item.name)}</strong>${item.value ? " (" + escapeHTML(item.value) + ")" : ""}</span>`
                 )
                 .join("")}
             </div>
@@ -258,13 +267,23 @@ function renderVisits(folder) {
       const extraBlock =
         visit.extraItems.length > 0
           ? `
-          <div class="chips-wrap">
+          <div class="chips-wrap" style="margin-top: 8px;">
             ${visit.extraItems
               .map(
                 (ex) =>
-                  `<span class="chip-amber">+ <strong>${escapeHTML(ex.name)},</strong> (${escapeHTML(ex.unit)} • ${escapeHTML(ex.date)})</span>`
+                  `<span class="chip-amber">+ <strong>${escapeHTML(ex.name)},</strong> (${escapeHTML(ex.unit)})</span>`
               )
               .join("")}
+          </div>
+        `
+          : "";
+
+      const priceBlock =
+        visit.priceParts || visit.priceTotal
+          ? `
+          <div class="visit-price-footer">
+            ${visit.priceParts ? `<span>Qmimi i pjesëve: <strong>${escapeHTML(visit.priceParts)}</strong></span>` : ""}
+            ${visit.priceTotal ? `<span>TOTALI: <strong style="color:var(--amber-text);">${escapeHTML(visit.priceTotal)}</strong></span>` : ""}
           </div>
         `
           : "";
@@ -281,46 +300,40 @@ function renderVisits(folder) {
           </div>
           ${servisBlock}
           ${extraBlock}
+          ${priceBlock}
         </div>
       `;
     })
     .join("");
 }
 
-window.deleteVisit = function (visitId) {
-  const folder = folders.find((f) => f.id === activeFolderId);
-  if (!folder) return;
-  folder.visits = folder.visits.filter((v) => v.id !== visitId);
-  saveFolders();
-  renderVisits(folder);
+window.deleteVisit = async function (visitId) {
+  if (!confirm("A jeni i sigurt që doni të fshini këtë vizitë?")) return;
+  await apiPost("delete_visit", { id: visitId });
+  await fetchFoldersFromDB();
 };
 
-// Service Registration Modal
+// Open Service Registration Modal
 document.getElementById("openServiceModalBtn").addEventListener("click", () => {
-  const today = getTodayISO();
-  document.getElementById("visitDateInput").value = today;
+  document.getElementById("visitDateInput").value = getTodayISO();
   document.getElementById("visitKmInput").value = "";
-  document.getElementById("extraDateInput").value = today;
+  document.getElementById("pricePartsInput").value = "";
+  document.getElementById("priceTotalInput").value = "";
   tempExtraItems = [];
   renderExtraTags();
 
   standardItemsGrid.innerHTML = DEFAULT_SERVICE_ITEMS.map(
     (item) => `
-    <div class="service-item-box">
-      <label class="service-item-check">
-        <input type="checkbox" class="srv-checkbox" data-id="${item.id}" checked />
+    <div class="compact-checklist-box">
+      <label class="compact-check-label">
+        <input type="checkbox" class="srv-checkbox" data-id="${item.id}" />
         <span>${item.name}</span>
       </label>
-      <div class="service-item-inputs">
-        <label class="mini-field">
-          <span>Njësia</span>
-          <input type="text" class="input-field srv-unit" data-id="${item.id}" value="${item.defaultUnit}" />
-        </label>
-        <label class="mini-field">
-          <span>Data</span>
-          <input type="date" class="input-field srv-date" data-id="${item.id}" value="${today}" />
-        </label>
-      </div>
+      ${
+        item.placeholder
+          ? `<input type="text" class="oil-grade-input srv-value" data-id="${item.id}" placeholder="${item.placeholder}" />`
+          : ""
+      }
     </div>
   `
   ).join("");
@@ -333,31 +346,22 @@ document.getElementById("openServiceModalBtn").addEventListener("click", () => {
   serviceModal.classList.remove("hidden");
 });
 
-// Sync top visit date to item dates when changed
-document.getElementById("visitDateInput").addEventListener("change", (e) => {
-  const newDate = e.target.value;
-  document.querySelectorAll(".srv-date").forEach((inp) => (inp.value = newDate));
-  document.getElementById("extraDateInput").value = newDate;
-});
-
 function updateCheckedCounter() {
   const checkedCount = document.querySelectorAll(".srv-checkbox:checked").length;
-  checkedCounterBadge.textContent = `✓ ${checkedCount}/5`;
+  checkedCounterBadge.textContent = `✓ ${checkedCount}/6`;
 }
 
 // Extra Items Logic
 document.getElementById("addExtraItemBtn").addEventListener("click", () => {
   const nameInp = document.getElementById("extraNameInput");
   const unitInp = document.getElementById("extraUnitInput");
-  const dateInp = document.getElementById("extraDateInput");
 
   const name = nameInp.value.trim();
   if (!name) return;
 
   tempExtraItems.push({
     name,
-    unit: unitInp.value.trim() || "copë",
-    date: dateInp.value || getTodayISO()
+    unit: unitInp.value.trim() || "copë"
   });
 
   nameInp.value = "";
@@ -369,7 +373,7 @@ function renderExtraTags() {
     .map(
       (item, index) => `
       <span class="chip-amber">
-        + <strong>${escapeHTML(item.name)},</strong> (${escapeHTML(item.unit)} • ${escapeHTML(item.date)})
+        + <strong>${escapeHTML(item.name)},</strong> (${escapeHTML(item.unit)})
         <span class="chip-remove" onclick="removeExtraTag(${index})">✕</span>
       </span>
     `
@@ -386,18 +390,17 @@ document.getElementById("cancelServiceBtn").addEventListener("click", () => {
   serviceModal.classList.add("hidden");
 });
 
-serviceForm.addEventListener("submit", (e) => {
+serviceForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const folder = folders.find((f) => f.id === activeFolderId);
-  if (!folder) return;
+  if (!activeFolderId) return;
 
   const servisItems = [];
   DEFAULT_SERVICE_ITEMS.forEach((item) => {
     const checkbox = document.querySelector(`.srv-checkbox[data-id="${item.id}"]`);
     if (checkbox && checkbox.checked) {
-      const unit = document.querySelector(`.srv-unit[data-id="${item.id}"]`).value.trim();
-      const date = document.querySelector(`.srv-date[data-id="${item.id}"]`).value;
-      servisItems.push({ name: item.name, unit, date });
+      const valInput = document.querySelector(`.srv-value[data-id="${item.id}"]`);
+      const extraVal = valInput ? valInput.value.trim() : "";
+      servisItems.push({ name: item.name, value: extraVal });
     }
   });
 
@@ -406,19 +409,20 @@ serviceForm.addEventListener("submit", (e) => {
     return;
   }
 
-  const newVisit = {
-    id: Date.now().toString(),
+  const payload = {
+    folder_id: activeFolderId,
     date: document.getElementById("visitDateInput").value,
     time: getCurrentTimeHHMM(),
     km: document.getElementById("visitKmInput").value.trim(),
     servisItems,
-    extraItems: [...tempExtraItems]
+    extraItems: [...tempExtraItems],
+    priceParts: document.getElementById("pricePartsInput").value.trim(),
+    priceTotal: document.getElementById("priceTotalInput").value.trim()
   };
 
-  folder.visits.push(newVisit);
-  saveFolders();
+  await apiPost("add_visit", payload);
   serviceModal.classList.add("hidden");
-  renderVisits(folder);
+  await fetchFoldersFromDB();
 });
 
 function escapeHTML(str) {
@@ -431,4 +435,4 @@ function escapeHTML(str) {
 
 // Start App
 initWatermark();
-renderFolders();
+fetchFoldersFromDB();
