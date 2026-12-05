@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Follderët e Servisit • VOLTIX</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
-  <!-- Diagonal VOLTIX Watermark Background -->
   <div class="watermark-bg" id="watermarkBg" aria-hidden="true"></div>
 
   <div class="app-container">
@@ -122,7 +121,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: Register New Service -->
+  <!-- MODAL 2: Register New Service (Matches Second Photo) -->
   <div id="serviceModal" class="modal-backdrop hidden">
     <div class="modal-card modal-lg">
       <div class="modal-header">
@@ -130,7 +129,7 @@
           <h3>Regjistro servis të ri • Servis</h3>
           <p class="muted-text">Pikat e shënuara përmblidhen nën emrin <strong>Servis</strong>.</p>
         </div>
-        <span id="checkedCounterBadge" class="pill-badge">✓ 0/5</span>
+        <span id="checkedCounterBadge" class="pill-badge">✓ 0/6</span>
       </div>
 
       <form id="serviceForm" class="modal-body">
@@ -145,36 +144,47 @@
           </label>
         </div>
 
-        <div class="section-label-blue">SERVIS (5 PIKA ME TIK)</div>
+        <!-- 6 Compact Service Boxes (2 Columns x 3 Rows) -->
+        <div class="service-checklist-grid" id="standardItemsGrid"></div>
 
-        <!-- 5 Standard Service Items Grid -->
-        <div class="service-items-grid" id="standardItemsGrid"></div>
-
-        <!-- Extra Items Box -->
+        <!-- Extra Items Box (Without Date Input) -->
         <div class="extra-items-box">
           <div class="extra-header">
             <span class="extra-title">TJETËR SEND EKSTRA</span>
-            <span class="muted-text small">Opsional</span>
           </div>
 
           <div class="extra-inputs-row">
-            <input type="text" id="extraNameInput" class="input-field" placeholder="P.sh. Frenat, Disku, Amortizatorët..." />
-            <input type="text" id="extraUnitInput" class="input-field" value="copë" placeholder="Njësia" />
-            <input type="date" id="extraDateInput" class="input-field" />
+            <input type="text" id="extraNameInput" class="input-field" placeholder="P.sh. Frenat, Disku" />
+            <input type="text" id="extraUnitInput" class="input-field text-center" value="copë" placeholder="Njësia" />
             <button type="button" id="addExtraItemBtn" class="btn btn-amber">+ Shto</button>
           </div>
 
           <div id="extraTagsContainer" class="extra-tags-list"></div>
         </div>
 
+        <!-- QMIMI Box -->
+        <div class="qmimi-box">
+          <div class="qmimi-title">QMIMI</div>
+          <div class="qmimi-inputs-row">
+            <div class="qmimi-group">
+              <span>Qmimi i pjesëve</span>
+              <input type="text" id="pricePartsInput" class="input-field" placeholder="p.sh 120.34" />
+            </div>
+            <div class="qmimi-group">
+              <span class="totali-lbl">TOTALI</span>
+              <input type="text" id="priceTotalInput" class="input-field input-amber-border" placeholder="p.sh 220.72" />
+            </div>
+          </div>
+        </div>
+
         <div class="modal-footer">
           <button type="button" id="cancelServiceBtn" class="btn btn-dark">Anulo</button>
-          <button type="submit" class="btn btn-success">✓ Ruaj servisin e ri</button>
+          <button type="submit" class="btn btn-success">Ruaj servisin e ri</button>
         </div>
       </form>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
