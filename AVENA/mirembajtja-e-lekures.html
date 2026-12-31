@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kujdes i përditshëm për lëkurën: pastrim, hidratim dhe mbrojtje nga dielli.">
+  <title>Mirëmbajtja e lëkurës | Avena</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="kalo-te-permbajtja" href="#permbajtja">Kalo te përmbajtja</a>
+
+  <header class="koka">
+    <div class="koka-brenda">
+      <a class="logo" href="index.html" aria-label="Avena, kthehu te ballina">
+        <svg class="logo-ikona" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+          <path d="M23 44 C 10 36, 6 20, 14 6 C 24 14, 28 30, 23 44 Z" fill="#4F6346"/>
+          <path d="M25 44 C 36 38, 43 26, 38 12 C 29 17, 23 30, 25 44 Z" fill="#9AAB8A"/>
+        </svg>
+        <span class="logo-teksti">Avena</span>
+      </a>
+      <nav class="menuja" aria-label="Menuja kryesore">
+        <ul>
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="farmaci.html">Farmaci</a></li>
+          <li><a href="mirembajtja-e-lekures.html" aria-current="page">Mirëmbajtja e lëkurës</a></li>
+          <li><a href="vitamina.html">Vitamina</a></li>
+          <li><a href="suplemente.html">Suplemente fitnesi</a></li>
+          <li><a href="profil.html">Profili im</a></li>
+          <li><button type="button" class="butoni-shporta" id="butoni-shporta">Shporta (<span id="numri-shportes">0</span>)</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="permbajtja">
+    <section class="hyrja-faqes">
+      <div class="permbajtesi">
+        <h1>Mirëmbajtja e lëkurës</h1>
+        <p>Kujdes i përditshëm për lëkurën: pastrim, hidratim dhe mbrojtje nga dielli. Nuk e dini çfarë lëkure keni? Provoni kuizin më poshtë.</p>
+      </div>
+    </section>
+
+    <section class="seksion seksion-ngjyre" aria-labelledby="titulli-kuizit">
+      <div class="permbajtesi kuiz-thirrja">
+        <h2 id="titulli-kuizit">Zbuloni llojin e lëkurës</h2>
+        <p>10 pyetje të shkurtra, rreth 2 minuta. Në fund merrni një ide se cilat produkte mund t'ju përshtaten.</p>
+        <button type="button" id="butoni-hap-kuizin" class="buton buton-madh">Zbuloni llojin e lëkurës</button>
+      </div>
+    </section>
+
+    <div class="sfondi-popup" id="sfondi-kuizit" hidden>
+      <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titulli-popup">
+        <button type="button" class="buton-mbyll" id="butoni-mbyll-kuizin" aria-label="Mbyll kuizin">×</button>
+        <h2 id="titulli-popup">Kuizi: lloji i lëkurës</h2>
+
+        <!-- PJESA E PYETJEVE -->
+        <div id="pjesa-pyetjeve">
+          <p class="numri-pyetjes" id="numri-pyetjes">Pyetja 1 nga 10</p>
+          <div class="shiriti-perparimit" aria-hidden="true">
+            <div class="shiriti-mbushja" id="shiriti-mbushja"></div>
+          </div>
+
+          <fieldset class="pyetja">
+            <legend id="teksti-pyetjes">Pyetja do të shfaqet këtu</legend>
+            <div class="shkalla">
+              <label><input type="radio" name="pergjigja" value="1"> <span>1<small>Aspak</small></span></label>
+              <label><input type="radio" name="pergjigja" value="2"> <span>2<small>Rrallë</small></span></label>
+              <label><input type="radio" name="pergjigja" value="3"> <span>3<small>Ndonjëherë</small></span></label>
+              <label><input type="radio" name="pergjigja" value="4"> <span>4<small>Shpesh</small></span></label>
+              <label><input type="radio" name="pergjigja" value="5"> <span>5<small>Gjithmonë</small></span></label>
+            </div>
+          </fieldset>
+          <p class="mesazh-gabimi" id="gabim-kuizi" role="alert"></p>
+
+          <div class="butonat-kuizit">
+            <button type="button" id="butoni-mbrapa" class="buton buton-dyte">Mbrapa</button>
+            <button type="button" id="butoni-vazhdo" class="buton">Vazhdo</button>
+          </div>
+        </div>
+
+        <!-- PJESA E REZULTATIT -->
+        <div id="pjesa-rezultatit" hidden>
+          <p class="rezultati-etiketa">Rezultati juaj:</p>
+          <p class="rezultati-lloji" id="rezultati-lloji"></p>
+          <p id="rezultati-pershkrimi"></p>
+          <p class="paralajmerim">Kjo analizë nuk është gjithmonë e saktë. Këshillohet të flisni me mjekun.</p>
+          <button type="button" id="butoni-rifillo" class="buton">Rifillo kuizin</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="seksion" aria-labelledby="titulli-produkteve">
+      <div class="permbajtesi">
+        <h2 id="titulli-produkteve">Produktet</h2>
+
+        <div class="kerkimi">
+          <label for="fusha-kerkimit">Kërko produkt sipas emrit</label>
+          <div class="kerkimi-rreshti">
+            <input type="search" id="fusha-kerkimit" name="kerkimi" placeholder="p.sh. krem, vitamina…" autocomplete="off">
+            <button type="button" id="butoni-shfaq-te-gjitha" class="buton buton-dyte">Shfaq të gjitha</button>
+          </div>
+          <p id="mesazhi-kerkimit" class="mesazh-kerkimi" role="status" hidden>Nuk u gjet asnjë produkt</p>
+        </div>
+
+        <div class="rrjeta rrjeta-produkte" id="lista-produkteve">
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/xhel.png" alt="Xhel pastrues për lëkurë të yndyrshme" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Xhel pastrues për lëkurë të yndyrshme</h3>
+          <p>Pastron yndyrën e tepërt pa e tharë lëkurën, për përdorim mëngjes e mbrëmje. P.sh. La Roche-Posay Effaclar.</p>
+          <p class="etiketa">Kategoria: Pastrim</p>
+          <p class="cmimi">14,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/ceramide.png" alt="Krem hidratues me ceramide" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Krem hidratues me ceramide</h3>
+          <p>Krem i lehtë që forcon barrierën e lëkurës dhe e mban të butë gjithë ditën. P.sh. CeraVe.</p>
+          <p class="etiketa">Kategoria: Hidratim</p>
+          <p class="cmimi">13,50 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/serum.png" alt="Serum me acid hialuronik" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Serum me acid hialuronik</h3>
+          <p>Disa pika para kremit tërheqin lagështinë dhe e bëjnë lëkurën më të freskët.</p>
+          <p class="etiketa">Kategoria: Serum</p>
+          <p class="cmimi">18,00 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/dielli.png" alt="Krem dielli SPF 50+" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Krem dielli SPF 50+</h3>
+          <p>Mbrojtje e lartë nga rrezet UVA dhe UVB, me teksturë që nuk lë njolla të bardha.</p>
+          <p class="etiketa">Kategoria: Mbrojtje nga dielli</p>
+          <p class="cmimi">16,40 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/micelar.png" alt="Ujë micelar për lëkurë sensitive" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Ujë micelar për lëkurë sensitive</h3>
+          <p>Heq grimin dhe papastërtitë pa fërkim dhe pa shpëlarje. P.sh. Bioderma Sensibio.</p>
+          <p class="etiketa">Kategoria: Heqje grimi</p>
+          <p class="cmimi">11,20 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/balsam.png" alt="Balsam riparues për buzë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Balsam riparues për buzë</h3>
+          <p>Balsam i pasur që qetëson buzët e çara nga i ftohti dhe era.</p>
+          <p class="etiketa">Kategoria: Kujdes për buzët</p>
+          <p class="cmimi">4,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/maske-argjile.png" alt="Maskë fytyre me argjilë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Maskë fytyre me argjilë</h3>
+          <p>Thith yndyrën e tepërt dhe pastron poret.</p>
+          <p class="etiketa">Kategoria: Maska për fytyrë</p>
+          <p class="cmimi">12,40 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/maske-aloe.png" alt="Maskë fytyre me aloe vera" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Maskë fytyre me aloe vera</h3>
+          <p>Maskë pëlhure që freskon dhe hidraton lëkurën.</p>
+          <p class="etiketa">Kategoria: Maska për fytyrë</p>
+          <p class="cmimi">8,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/maske-mjalte.png" alt="Maskë ushqyese me mjaltë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Maskë ushqyese me mjaltë</h3>
+          <p>I jep butësi dhe shkëlqim lëkurës së thatë.</p>
+          <p class="etiketa">Kategoria: Maska për fytyrë</p>
+          <p class="cmimi">11,60 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/maske-hialuron.png" alt="Maskë pëlhure hidratuese" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Maskë pëlhure hidratuese</h3>
+          <p>Hidratim i shpejtë për lëkurë të lodhur.</p>
+          <p class="etiketa">Kategoria: Maska për fytyrë</p>
+          <p class="cmimi">9,50 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/maske-qymyr.png" alt="Maskë me qymyr aktiv" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Maskë me qymyr aktiv</h3>
+          <p>Për zonën me pika të zeza dhe pore të dukshme.</p>
+          <p class="etiketa">Kategoria: Maska për fytyrë</p>
+          <p class="cmimi">10,30 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/maske-nate.png" alt="Maskë nate riparuese" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Maskë nate riparuese</h3>
+          <p>Lihet gjatë natës dhe e zbut lëkurën deri në mëngjes.</p>
+          <p class="etiketa">Kategoria: Maska për fytyrë</p>
+          <p class="cmimi">14,20 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/maske-sysh.png" alt="Maskë për sy me kolagjen" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Maskë për sy me kolagjen</h3>
+          <p>Jastëkë xheli që freskojnë zonën nën sy.</p>
+          <p class="etiketa">Kategoria: Maska për sy</p>
+          <p class="cmimi">13,80 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/maske-sysh-kafeine.png" alt="Jastëkë për sy me kafeinë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Jastëkë për sy me kafeinë</h3>
+          <p>Për sy të lodhur dhe të fryrë në mëngjes.</p>
+          <p class="etiketa">Kategoria: Maska për sy</p>
+          <p class="cmimi">14,60 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/maske-gjumi.png" alt="Maskë gjumi mëndafshi" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Maskë gjumi mëndafshi</h3>
+          <p>Bllokon dritën dhe ndihmon një gjumë të qetë.</p>
+          <p class="etiketa">Kategoria: Maska për sy</p>
+          <p class="cmimi">9,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/krem-sysh.png" alt="Krem për konturin e syve" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Krem për konturin e syve</h3>
+          <p>Hidraton lëkurën e hollë përreth syve.</p>
+          <p class="etiketa">Kategoria: Kujdes për sytë</p>
+          <p class="cmimi">12,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/krem-nate.png" alt="Krem nate me retinol" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Krem nate me retinol</h3>
+          <p>Për linjat e holla. Përdoret në mbrëmje, me mbrojtje nga dielli ditën.</p>
+          <p class="etiketa">Kategoria: Krema</p>
+          <p class="cmimi">19,40 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/krem-dite.png" alt="Krem dite me vitaminë C" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Krem dite me vitaminë C</h3>
+          <p>Krem i lehtë që ndriçon pamjen e lëkurës.</p>
+          <p class="etiketa">Kategoria: Krema</p>
+          <p class="cmimi">17,20 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/krem-duarsh.png" alt="Krem duarsh me gliceri" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Krem duarsh me gliceri</h3>
+          <p>Zbut duart e thata dhe të plasaritura.</p>
+          <p class="etiketa">Kategoria: Krema</p>
+          <p class="cmimi">4,80 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/krem-kembesh.png" alt="Krem për thembra me ure" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Krem për thembra me ure</h3>
+          <p>Zbut lëkurën e trashë të thembrave.</p>
+          <p class="etiketa">Kategoria: Krema</p>
+          <p class="cmimi">6,50 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/locion-trupi.png" alt="Locion trupi me tërshërë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Locion trupi me tërshërë</h3>
+          <p>Hidratim i përditshëm për lëkurë të thatë.</p>
+          <p class="etiketa">Kategoria: Trup</p>
+          <p class="cmimi">10,80 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/vaj-bajame.png" alt="Vaj bajameje për lëkurë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Vaj bajameje për lëkurë</h3>
+          <p>Vaj i butë për masazh dhe zona të thata.</p>
+          <p class="etiketa">Kategoria: Trup</p>
+          <p class="cmimi">7,30 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/tonik.png" alt="Tonik me ujë trëndafili" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Tonik me ujë trëndafili</h3>
+          <p>Freskon lëkurën pas pastrimit.</p>
+          <p class="etiketa">Kategoria: Pastrim</p>
+          <p class="cmimi">8,40 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/skrab.png" alt="Skrab i butë për fytyrë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Skrab i butë për fytyrë</h3>
+          <p>Largon qelizat e vdekura, 1 deri 2 herë në javë.</p>
+          <p class="etiketa">Kategoria: Pastrim</p>
+          <p class="cmimi">9,10 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        </div>
+
+        <p class="shenim">Produktet e reja provojini fillimisht në një zonë të vogël të lëkurës.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="fundi">
+    <div class="fundi-brenda">
+      <div class="fundi-teksti">
+        <p><strong>Avena</strong> · farmaci e lagjes.</p>
+        <p>Për çdo ilaç lexoni fletëudhëzuesin dhe pyesni mjekun.</p>
+      </div>
+      <div class="fundi-kolone">
+        <h2>Adresa</h2>
+        <p>Rruga Maplewood 1428<br>Greenfield, NY 10458<br>(555) 019-4822</p>
+      </div>
+      <div class="fundi-kolone">
+        <h2>Orari i punës</h2>
+        <p>E hënë - E premte: 08:30 - 18:30<br>E shtunë: 09:00 - 16:00<br>E diel: 10:00 - 14:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shporta (pop-up) -->
+  <div class="sfondi-popup" id="sfondi-shportes" hidden>
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titulli-shportes">
+      <button type="button" class="buton-mbyll" id="butoni-mbyll-shporten" aria-label="Mbyll shportën">×</button>
+      <h2 id="titulli-shportes">Shporta ime</h2>
+      <div id="pjesa-shportes">
+      <p id="shporta-bosh">Shporta është bosh.</p>
+      <ul class="lista-shportes" id="lista-shportes"></ul>
+      <p class="totali-shportes" id="totali-shportes" hidden>Totali: <strong id="vlera-totalit"></strong></p>
+      <p class="shenim">Kjo është vetëm demonstrim: nuk ka pagesë dhe asgjë nuk dërgohet.</p>
+      <div class="butonat-shportes">
+        <button type="button" class="buton" id="butoni-blej-tani" hidden>Blej tani</button>
+        <button type="button" class="buton buton-dyte" id="butoni-zbraz-shporten" hidden>Zbraz shportën</button>
+      </div>
+      </div>
+
+      <div id="pjesa-blerjes" class="permbledhja" role="status" hidden>
+        <h3>Blerja u krye me sukses (demonstrim)</h3>
+        <p>Faleminderit! Ky është vetëm demonstrim: nuk u bë pagesë e vërtetë dhe asgjë nuk u dërgua.</p>
+        <button type="button" class="buton" id="butoni-mbyll-blerjen">Mbyll</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
