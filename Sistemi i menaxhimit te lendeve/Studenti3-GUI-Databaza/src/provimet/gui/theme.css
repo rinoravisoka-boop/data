@@ -1,0 +1,193 @@
+/*
+ * DESIGN SYSTEM: burimi i vetëm i ngjyrave, shkronjave dhe formave për të gjitha ekranet.
+ * Kodi Java vendos vetëm klasa stili; asnjë ngjyrë nuk shkruhet jashtë këtij skedari.
+ */
+
+/* ---------- Tokenët ---------- */
+.root {
+    -primary: #15958A;
+    -primary-dark: #117A71;
+    -primary-soft: #E3F6F3;
+    -primary-tint: #F0FBF9;
+    -primary-line: #A9DDD6;
+    -primary-text: #0F766E;
+
+    -page: #F8FAFC;
+    -surface: #FFFFFF;
+    -subtle: #F3F6F8;
+    -line: #E2E8F0;
+    -line-strong: #CBD5E1;
+    -track: #E8EDF2;
+
+    -ink: #0F172A;
+    -ink-2: #475569;
+    -ink-3: #64748B;
+
+    -green-soft: #EAFBF1;
+    -green-line: #A6E5C1;
+    -green-text: #146C3C;
+    -amber-soft: #FEF4E0;
+    -amber-line: #F6D595;
+    -amber-text: #92560A;
+    -danger: #D92D20;
+    -danger-soft: #FEF1F0;
+    -danger-line: #F5B5B0;
+
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+    -fx-background-color: -page;
+    -fx-focus-color: -primary;
+    -fx-faint-focus-color: transparent;
+    -fx-accent: -primary;
+}
+.label { -fx-text-fill: -ink; }
+
+/* ---------- Tekstet ---------- */
+.page-title { -fx-font-weight: bold; -fx-font-size: 28px; }
+.section-title { -fx-font-family: "Inter SemiBold"; -fx-font-size: 18px; }
+.item-title { -fx-font-family: "Inter SemiBold"; -fx-font-size: 17px; }
+.item-title-small { -fx-font-family: "Inter SemiBold"; -fx-font-size: 15px; }
+.muted { -fx-text-fill: -ink-3; }
+.place { -fx-text-fill: -ink-3; -fx-font-size: 15px; }
+.body { -fx-text-fill: -ink-2; -fx-line-spacing: 2px; }
+.field-label { -fx-font-family: "Inter Medium"; -fx-font-size: 13px; -fx-text-fill: -ink-2; }
+.field-error { -fx-font-size: 12px; -fx-text-fill: -danger; }
+
+/* ---------- Ikonat ---------- */
+.icon { -fx-fill: transparent; -fx-stroke: -ink-2; -fx-stroke-width: 1.7; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+
+/* ---------- Header ---------- */
+.header { -fx-background-color: -primary; -fx-padding: 0 27 0 27; -fx-spacing: 14px; -fx-alignment: center-left; -fx-min-height: 72px; -fx-pref-height: 72px; }
+.header .icon { -fx-stroke: white; }
+.header-title { -fx-font-family: "Inter SemiBold"; -fx-font-size: 22px; -fx-text-fill: white; }
+.logo { -fx-background-color: rgba(255,255,255,0.18); -fx-background-radius: 9px; -fx-min-width: 38px; -fx-min-height: 38px; -fx-max-width: 38px; -fx-max-height: 38px; }
+.app-icon { -fx-background-color: -primary; -fx-background-radius: 9px; }
+.app-icon .icon { -fx-stroke: white; }
+.header-badge { -fx-font-family: "Inter Medium"; -fx-font-size: 13.5px; -fx-text-fill: white; -fx-padding: 3 10 3 10; -fx-background-radius: 20px; -fx-border-radius: 20px; -fx-background-color: rgba(0,0,0,0.16); -fx-border-color: rgba(255,255,255,0.45); }
+.search { -fx-background-color: rgba(0,0,0,0.12); -fx-background-radius: 8px; -fx-border-color: rgba(255,255,255,0.4); -fx-border-radius: 8px; -fx-padding: 0 8 0 12; -fx-alignment: center-left; -fx-spacing: 4px; -fx-min-height: 38px; -fx-max-height: 38px; }
+.search:focus-within { -fx-border-color: white; -fx-background-color: rgba(0,0,0,0.18); }
+
+/* ---------- Butonat ---------- */
+.button { -fx-font-family: "Inter Medium"; -fx-font-size: 14.5px; -fx-cursor: hand; -fx-background-insets: 0; -fx-background-radius: 8px; -fx-border-radius: 8px; -fx-border-width: 1px; -fx-padding: 0 14 0 14; -fx-min-height: 38px; -fx-pref-height: 38px; -fx-graphic-text-gap: 8px; }
+.button:disabled { -fx-opacity: 0.45; }
+.button.primary { -fx-background-color: -primary; -fx-border-color: -primary; -fx-text-fill: white; }
+.button.primary .icon { -fx-stroke: white; }
+.button.primary:hover { -fx-background-color: -primary-dark; -fx-border-color: -primary-dark; }
+.button.outline { -fx-background-color: -surface; -fx-border-color: -line-strong; -fx-text-fill: -ink; }
+.button.outline:hover { -fx-background-color: -subtle; }
+.button.danger { -fx-background-color: -surface; -fx-border-color: -danger; -fx-text-fill: -danger; }
+.button.danger:hover { -fx-background-color: -danger-soft; }
+.button.on-header { -fx-background-color: transparent; -fx-border-color: rgba(255,255,255,0.6); -fx-text-fill: white; }
+.button.on-header:hover { -fx-background-color: rgba(255,255,255,0.14); }
+.button.small { -fx-font-size: 13px; -fx-min-height: 32px; -fx-pref-height: 32px; -fx-padding: 0 11 0 11; }
+.button:focused { -fx-effect: dropshadow(gaussian, rgba(21,149,138,0.55), 5, 0.5, 0, 0); }
+.button.on-header:focused { -fx-border-color: white; -fx-background-color: rgba(255,255,255,0.14); -fx-effect: null; }
+
+/* ---------- Ndërprerësi (toggle) ---------- */
+.switch { -fx-background-color: transparent; -fx-padding: 4 2 4 2; -fx-text-fill: white; -fx-font-size: 15px; -fx-graphic-text-gap: 10px; -fx-cursor: hand; }
+.switch .track { -fx-background-color: rgba(255,255,255,0.45); -fx-background-radius: 12px; }
+.switch .thumb { -fx-background-color: white; -fx-background-radius: 10px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 3, 0, 0, 1); }
+.switch:selected .track { -fx-background-color: #0B4F49; }
+.switch:focused .track { -fx-border-color: white; -fx-border-radius: 12px; }
+
+/* ---------- Badge ---------- */
+.badge { -fx-font-family: "Inter Medium"; -fx-font-size: 13.5px; -fx-padding: 3 10 3 10; -fx-background-radius: 20px; -fx-border-radius: 20px; -fx-graphic-text-gap: 6px; }
+.badge.teal { -fx-background-color: -primary-soft; -fx-border-color: -primary-line; -fx-text-fill: -primary-text; }
+.badge.green { -fx-background-color: -green-soft; -fx-border-color: -green-line; -fx-text-fill: -green-text; }
+.badge.green .icon { -fx-stroke: -green-text; }
+.badge.neutral { -fx-background-color: -surface; -fx-border-color: -line; -fx-text-fill: -ink-2; }
+.badge.gray { -fx-background-color: -subtle; -fx-border-color: -line-strong; -fx-text-fill: -ink-2; }
+.badge.amber { -fx-background-color: -amber-soft; -fx-border-color: -amber-line; -fx-text-fill: -amber-text; }
+
+/* ---------- Kartelat ---------- */
+.card { -fx-background-color: -surface; -fx-background-radius: 10px; -fx-border-color: -line; -fx-border-radius: 10px; -fx-border-width: 1px; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 4, 0, 0, 1); }
+.card.selectable { -fx-cursor: hand; }
+.card.selectable:hover { -fx-border-color: -primary; }
+.card.selectable:selected { -fx-background-color: -primary-tint; -fx-border-color: -primary; -fx-border-width: 2px; -fx-effect: dropshadow(gaussian, rgba(21,149,138,0.38), 7, 0.45, 0, 0); }
+.exam-card { -fx-padding: 0 19 0 19; -fx-alignment: center-left; -fx-min-height: 82px; -fx-pref-height: 82px; }
+.exam-card:selected { -fx-padding: 0 18 0 18; }
+.term-card { -fx-padding: 13 16 13 16; -fx-spacing: 8px; }
+.term-card:selected { -fx-padding: 12 15 12 15; }
+.date-box { -fx-background-color: -subtle; -fx-background-radius: 8px; -fx-padding: 7 12 7 13; -fx-spacing: 3px; -fx-alignment: center-left; }
+.date-box .when { -fx-font-size: 15.5px; -fx-graphic-text-gap: 9px; }
+.date-box .minutes { -fx-font-size: 14px; -fx-text-fill: -ink-3; }
+.card:selected .date-box { -fx-background-color: #DDF3F0; }
+.seats { -fx-font-size: 15px; }
+
+/* ---------- Shiriti i kapacitetit ---------- */
+.capacity-bar .track { -fx-background-color: -track; -fx-background-radius: 5px; }
+.capacity-bar .fill { -fx-background-color: linear-gradient(to right, -primary, #26B895); -fx-background-radius: 5px; }
+.capacity-bar:low .fill { -fx-background-color: linear-gradient(to right, #EE8F1A, #FBBF24); }
+
+/* ---------- Shiriti i poshtëm dhe skedat ---------- */
+.bottom-bar { -fx-background-color: -surface; -fx-border-color: -line transparent transparent transparent; -fx-padding: 0 27 0 27; -fx-spacing: 13px; -fx-alignment: center-left; -fx-min-height: 72px; -fx-pref-height: 72px; }
+.summary { -fx-font-size: 15px; -fx-text-fill: -primary-text; -fx-background-color: -primary-tint; -fx-border-color: -primary-line; -fx-background-radius: 7px; -fx-border-radius: 7px; -fx-padding: 7 10 7 10; -fx-graphic-text-gap: 9px; }
+.summary .icon { -fx-stroke: -primary-text; }
+.tabs { -fx-background-color: -surface; -fx-border-color: transparent transparent -line transparent; -fx-padding: 0 27 0 27; -fx-spacing: 26px; }
+.tab-item { -fx-font-family: "Inter Medium"; -fx-font-size: 14.5px; -fx-text-fill: -ink-3; -fx-background-color: transparent; -fx-background-radius: 0; -fx-border-color: transparent; -fx-border-width: 0 0 2 0; -fx-padding: 13 2 11 2; -fx-cursor: hand; }
+.tab-item:hover { -fx-text-fill: -ink; }
+.tab-item:selected { -fx-text-fill: -primary-text; -fx-border-color: transparent transparent -primary transparent; }
+.tab-item:focused { -fx-background-color: -primary-tint; }
+
+/* ---------- Fushat ---------- */
+.text-input { -fx-background-color: -surface; -fx-background-insets: 0; -fx-background-radius: 8px; -fx-border-color: -line-strong; -fx-border-radius: 8px; -fx-padding: 8 11 8 11; -fx-font-size: 14.5px; -fx-text-fill: -ink; -fx-prompt-text-fill: -ink-3; -fx-highlight-fill: #BFE7E2; -fx-highlight-text-fill: -ink; }
+.text-input:focused { -fx-border-color: -primary; -fx-effect: dropshadow(gaussian, rgba(21,149,138,0.35), 5, 0.4, 0, 0); -fx-prompt-text-fill: -ink-3; }
+.text-input:invalid { -fx-border-color: -danger; }
+.search .text-input, .search .text-input:focused { -fx-background-color: transparent; -fx-border-color: transparent; -fx-effect: null; -fx-text-fill: white; -fx-prompt-text-fill: rgba(255,255,255,0.9); -fx-font-size: 15px; -fx-padding: 6; -fx-highlight-fill: rgba(255,255,255,0.35); -fx-highlight-text-fill: white; }
+.segments { -fx-background-color: -subtle; -fx-background-radius: 9px; -fx-padding: 4; -fx-spacing: 4px; }
+.segment { -fx-font-family: "Inter Medium"; -fx-font-size: 14px; -fx-text-fill: -ink-2; -fx-background-color: transparent; -fx-background-radius: 7px; -fx-border-color: transparent; -fx-border-radius: 7px; -fx-padding: 7 12 7 12; -fx-graphic-text-gap: 8px; -fx-alignment: center; -fx-cursor: hand; }
+.segment:selected { -fx-background-color: -surface; -fx-border-color: -primary; -fx-text-fill: -primary-text; }
+.segment:selected .icon { -fx-stroke: -primary-text; }
+.segment:focused { -fx-effect: dropshadow(gaussian, rgba(21,149,138,0.45), 5, 0.4, 0, 0); }
+
+.combo-box { -fx-background-color: -surface; -fx-background-insets: 0; -fx-background-radius: 8px; -fx-border-color: -line-strong; -fx-border-radius: 8px; -fx-font-size: 14px; -fx-cursor: hand; -fx-min-height: 38px; }
+.combo-box:focused { -fx-border-color: -primary; }
+.combo-box .arrow { -fx-background-color: -ink-3; }
+.combo-box .list-cell { -fx-text-fill: -ink; -fx-padding: 7 10 7 10; -fx-background-color: transparent; }
+.combo-box-popup .list-view { -fx-background-color: -surface; -fx-background-insets: 0; -fx-border-color: -line; -fx-background-radius: 8px; -fx-border-radius: 8px; -fx-padding: 4; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.18), 14, 0, 0, 4); }
+.combo-box-popup .list-cell { -fx-padding: 8 10 8 10; -fx-background-color: -surface; -fx-text-fill: -ink; -fx-background-radius: 6px; }
+.combo-box-popup .list-cell:filled:hover { -fx-background-color: -subtle; }
+.combo-box-popup .list-cell:filled:selected { -fx-background-color: -primary-soft; -fx-text-fill: -primary-text; }
+
+/* ---------- Tabelat ---------- */
+.table-view { -fx-background-color: -surface; -fx-background-insets: 0; -fx-background-radius: 10px; -fx-border-color: -line; -fx-border-radius: 10px; -fx-padding: 1; -fx-fixed-cell-size: 42px; -fx-table-cell-border-color: transparent; }
+.table-view:focused { -fx-border-color: -primary-line; }
+.table-view .column-header-background { -fx-background-color: -subtle; -fx-background-radius: 9px 9px 0 0; }
+.table-view .column-header, .table-view .filler { -fx-background-color: transparent; -fx-border-color: transparent transparent -line transparent; -fx-size: 40px; }
+.table-view .column-header .label { -fx-font-family: "Inter SemiBold"; -fx-font-size: 13px; -fx-text-fill: -ink-2; -fx-alignment: center-left; -fx-padding: 0 12 0 12; }
+.table-view .column-header.number .label { -fx-alignment: center-right; }
+.table-row-cell { -fx-background-color: -surface; -fx-background-insets: 0; -fx-border-color: transparent transparent -subtle transparent; }
+.table-row-cell:empty { -fx-background-color: transparent; -fx-border-color: transparent; }
+.table-row-cell:filled:hover { -fx-background-color: -page; }
+.table-row-cell:filled:selected { -fx-background-color: -primary-soft; }
+.table-row-cell .table-cell { -fx-text-fill: -ink; -fx-padding: 0 12 0 12; -fx-alignment: center-left; -fx-border-color: transparent; }
+.table-row-cell .table-cell.number { -fx-alignment: center-right; }
+
+/* ---------- Rrëshqitja ---------- */
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .track, .scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-background-color: transparent; -fx-border-color: transparent; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-background-color: transparent; -fx-padding: 2; }
+.scroll-bar .thumb { -fx-background-color: -line-strong; -fx-background-insets: 1; -fx-background-radius: 6px; }
+.scroll-bar .thumb:hover { -fx-background-color: -ink-3; }
+
+/* ---------- Dialogët dhe njoftimet ---------- */
+.scrim { -fx-background-color: rgba(15,23,42,0.42); }
+.dialog-card { -fx-background-color: -surface; -fx-background-radius: 14px; -fx-border-color: -line; -fx-border-radius: 14px; -fx-padding: 26; -fx-spacing: 18px; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.28), 32, 0, 0, 10); }
+.status-icon { -fx-min-width: 46px; -fx-min-height: 46px; -fx-max-width: 46px; -fx-max-height: 46px; -fx-background-radius: 23px; }
+.status-icon.teal { -fx-background-color: -primary-soft; }
+.status-icon.teal .icon { -fx-stroke: -primary-text; }
+.status-icon.amber { -fx-background-color: -amber-soft; }
+.status-icon.amber .icon { -fx-stroke: -amber-text; }
+.status-icon.danger { -fx-background-color: -danger-soft; }
+.status-icon.danger .icon { -fx-stroke: -danger; }
+.code { -fx-font-size: 12px; -fx-text-fill: -ink-2; -fx-background-color: -subtle; -fx-background-radius: 5px; -fx-padding: 3 7 3 7; }
+.banner { -fx-font-size: 13.5px; -fx-text-fill: #A3231A; -fx-background-color: -danger-soft; -fx-border-color: -danger-line; -fx-background-radius: 8px; -fx-border-radius: 8px; -fx-padding: 9 12 9 12; -fx-graphic-text-gap: 9px; }
+.banner .icon { -fx-stroke: -danger; }
+.toast { -fx-font-family: "Inter Medium"; -fx-font-size: 14.5px; -fx-text-fill: white; -fx-background-color: -ink; -fx-background-radius: 9px; -fx-padding: 11 16 11 14; -fx-graphic-text-gap: 9px; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.3), 14, 0, 0, 4); }
+.toast .icon { -fx-stroke: #5EEAD4; }
+
+/* ---------- Kyçja dhe raporti ---------- */
+.login-card { -fx-padding: 24 30 26 30; -fx-spacing: 13px; -fx-background-radius: 14px; -fx-border-radius: 14px; }
+.tile { -fx-padding: 12 18 12 18; -fx-spacing: 2px; }
+.tile-value { -fx-font-family: "Inter SemiBold"; -fx-font-size: 23px; }
