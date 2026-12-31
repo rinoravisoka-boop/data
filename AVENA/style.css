@@ -1,0 +1,791 @@
+/* =========================================================
+   Avena – stili i përbashkët për të gjitha faqet
+   ========================================================= */
+
+/* ---------- 1. Fontet (skedarë lokalë në dosjen fonts/) ---------- */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* ---------- 2. Ngjyrat dhe vlerat e përbashkëta ---------- */
+:root {
+  --krem: #F5EFE3;
+  --bezhe: #E8DCC6;
+  --bezhe-lehte: #EDE3CF;
+  --sage: #9AAB8A;
+  --sage-lehte: #C5CFB8;
+  --jeshile: #4F6346;
+  --teksti: #2B3627;
+  --e-bardhe: #FFFDF8;
+  --gabim: #9B2C2C;
+
+  --font-titujt: "Fraunces", Georgia, serif;
+  --font-teksti: "DM Sans", Arial, sans-serif;
+
+  --rrumbullakim: 18px;
+  --hapesira: 1.5rem;
+}
+
+/* ---------- 3. Rregulla bazë ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--krem);
+  color: var(--teksti);
+  font-family: var(--font-teksti);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titujt);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  color: var(--teksti);
+}
+
+/* Fraunces pa shkronjat e anuara (p.sh. "n" te Avena del drejt) */
+h1,
+h2,
+h3,
+.logo-teksti,
+.slogani {
+  font-variation-settings: "WONK" 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+/* Elementet me atributin hidden fshihen gjithmonë
+   (edhe nëse kanë display: flex ose grid nga një klasë) */
+[hidden] {
+  display: none !important;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--jeshile);
+}
+
+/* Fokusi i dukshëm kur lëviz me tastin Tab */
+:focus-visible {
+  outline: 3px solid var(--jeshile);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.permbajtesi {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--hapesira);
+}
+
+/* Lidhja "Kalo te përmbajtja" shfaqet vetëm kur merr fokus me Tab */
+.kalo-te-permbajtja {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  background: var(--jeshile);
+  color: var(--e-bardhe);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  z-index: 100;
+}
+
+.kalo-te-permbajtja:focus {
+  top: 1rem;
+}
+
+/* ---------- 4. Koka dhe menuja ---------- */
+.koka {
+  background-color: var(--krem);
+  border-bottom: 1px solid var(--bezhe);
+}
+
+.koka-brenda {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem var(--hapesira);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--jeshile);
+}
+
+.logo-teksti {
+  font-family: var(--font-titujt);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.menuja ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.menuja a {
+  display: block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--teksti);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menuja a:hover {
+  background-color: var(--bezhe-lehte);
+  border-color: var(--bezhe);
+}
+
+/* Faqja ku ndodhemi tani */
+.menuja a[aria-current="page"] {
+  background-color: var(--jeshile);
+  color: var(--e-bardhe);
+}
+
+/* ---------- 5. Butonat ---------- */
+.buton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--jeshile);
+  border-radius: 999px;
+  background-color: var(--jeshile);
+  color: var(--e-bardhe);
+  font-family: var(--font-teksti);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.buton:hover {
+  background-color: var(--teksti);
+  border-color: var(--teksti);
+}
+
+.buton-dyte {
+  background-color: transparent;
+  color: var(--jeshile);
+}
+
+.buton-dyte:hover {
+  background-color: var(--sage-lehte);
+  color: var(--teksti);
+  border-color: var(--jeshile);
+}
+
+.buton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.buton-madh {
+  font-size: 1.2rem;
+  padding: 1rem 2.2rem;
+}
+
+/* ---------- 6. Seksionet ---------- */
+.seksion {
+  padding: 3rem 0;
+}
+
+.seksion-ngjyre {
+  background-color: var(--bezhe-lehte);
+}
+
+.hyrja-faqes {
+  padding: 2.5rem 0 1rem;
+}
+
+.hyrja-faqes p {
+  max-width: 60ch;
+}
+
+.shenim {
+  font-size: 0.95rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- 7. Baneri në ballinë ---------- */
+.baneri {
+  padding: 2.5rem 0;
+}
+
+.baneri-brenda {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.titulli-avena {
+  margin-bottom: 0.25rem;
+}
+
+.slogani {
+  font-family: var(--font-titujt);
+  font-size: 1.4rem;
+  color: var(--jeshile);
+}
+
+.baneri-foto {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--rrumbullakim);
+  border: 1px solid var(--bezhe);
+}
+
+/* ---------- 8. Rrjetat dhe kartelat ---------- */
+.rrjeta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--hapesira);
+}
+
+.kartela {
+  background-color: var(--e-bardhe);
+  border: 1px solid var(--bezhe);
+  border-radius: var(--rrumbullakim);
+  padding: 1.5rem;
+}
+
+.kartela-departament {
+  display: block;
+  background-color: var(--bezhe-lehte);
+  color: var(--teksti);
+  text-decoration: none;
+  border-left: 6px solid var(--sage);
+}
+
+.kartela-departament:hover {
+  background-color: var(--sage-lehte);
+}
+
+.lexo-me-shume {
+  font-weight: 600;
+  color: var(--jeshile);
+}
+
+.produkt-foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.produkt {
+  display: flex;
+  flex-direction: column;
+}
+
+.etiketa {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--sage-lehte);
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.cmimi {
+  margin-top: auto;
+  margin-bottom: 0;
+  font-weight: 700;
+  color: var(--jeshile);
+}
+
+.cmimi span {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--teksti);
+}
+
+/* ---------- 9. Kërkimi ---------- */
+.kerkimi {
+  margin-bottom: 1.5rem;
+}
+
+.kerkimi label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.kerkimi-rreshti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.kerkimi-rreshti input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.mesazh-kerkimi {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--bezhe-lehte);
+  border-radius: var(--rrumbullakim);
+  font-weight: 600;
+}
+
+/* ---------- 10. Fushat e formularit ---------- */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--bezhe);
+  border-radius: 12px;
+  background-color: var(--e-bardhe);
+  color: var(--teksti);
+  font-family: var(--font-teksti);
+  font-size: 1rem;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--jeshile);
+}
+
+.fusha {
+  margin-bottom: 1.2rem;
+}
+
+.fusha label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.ndihme {
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.mesazh-gabimi {
+  color: var(--gabim);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0.35rem 0 0;
+  min-height: 1.2em;
+}
+
+/* Klasa që shton JavaScript-i kur një fushë është gabim */
+.fushe-gabim {
+  border-color: var(--gabim);
+}
+
+.permbledhja {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background-color: var(--sage-lehte);
+  border-radius: var(--rrumbullakim);
+}
+
+.permbledhja ul {
+  padding-left: 1.2rem;
+}
+
+/* ---------- 11. Seksioni "Pse Avena" ---------- */
+.pse-avena {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.lista-perfitimeve {
+  padding-left: 1.2rem;
+}
+
+.lista-perfitimeve li {
+  margin-bottom: 0.4rem;
+}
+
+.lista-perfitimeve li::marker {
+  color: var(--jeshile);
+}
+
+.foto-rrumbullakosur {
+  border-radius: var(--rrumbullakim);
+}
+
+/* ---------- 12. Kuizi dhe pop-up ---------- */
+.kuiz-thirrja {
+  text-align: center;
+}
+
+.kuiz-thirrja p {
+  max-width: 55ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Prapavija e bardhë e zbehtë që mbulon gjithë faqen */
+.sfondi-popup {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(255, 253, 248, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.popup {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 100%;
+  overflow-y: auto;
+  background-color: var(--krem);
+  border: 1px solid var(--sage);
+  border-radius: var(--rrumbullakim);
+  padding: 2rem 1.5rem 1.5rem;
+  box-shadow: 0 10px 40px rgba(43, 54, 39, 0.2);
+}
+
+.buton-mbyll {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--bezhe);
+  color: var(--teksti);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.buton-mbyll:hover {
+  background-color: var(--sage-lehte);
+}
+
+.numri-pyetjes {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.shiriti-perparimit {
+  height: 10px;
+  background-color: var(--bezhe);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.shiriti-mbushja {
+  height: 100%;
+  width: 10%;
+  background-color: var(--jeshile);
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.pyetja {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pyetja legend {
+  font-family: var(--font-titujt);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+.shkalla {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+}
+
+.shkalla label {
+  cursor: pointer;
+}
+
+/* Rrethi i radios fshihet, por mbetet i përdorshëm me tastierë */
+.shkalla input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.shkalla span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0.2rem;
+  border: 2px solid var(--bezhe);
+  border-radius: 14px;
+  background-color: var(--e-bardhe);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.shkalla small {
+  font-weight: 400;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.shkalla input:checked + span {
+  background-color: var(--jeshile);
+  border-color: var(--jeshile);
+  color: var(--e-bardhe);
+}
+
+.shkalla input:focus-visible + span {
+  outline: 3px solid var(--jeshile);
+  outline-offset: 3px;
+}
+
+.butonat-kuizit {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.rezultati-etiketa {
+  margin-bottom: 0.2rem;
+}
+
+.rezultati-lloji {
+  font-family: var(--font-titujt);
+  font-size: 1.8rem;
+  color: var(--jeshile);
+  font-weight: 600;
+}
+
+.paralajmerim {
+  background-color: var(--bezhe-lehte);
+  border-left: 5px solid var(--sage);
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+}
+
+/* ---------- Shporta ---------- */
+.menuja button.butoni-shporta {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--jeshile);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--jeshile);
+  font-family: var(--font-teksti);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menuja button.butoni-shporta:hover {
+  background-color: var(--sage-lehte);
+}
+
+.shto-ne-shporte {
+  margin-top: 1rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+}
+
+.lista-shportes {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.lista-shportes li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--bezhe);
+}
+
+.shporta-emri {
+  font-weight: 600;
+}
+
+.shporta-cmimi {
+  font-weight: 700;
+  color: var(--jeshile);
+  text-align: right;
+}
+
+.shporta-sasia {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shporta-sasia button {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--jeshile);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--jeshile);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shporta-sasia button:hover {
+  background-color: var(--sage-lehte);
+}
+
+.shporta-hiq {
+  justify-self: end;
+  border: none;
+  background: none;
+  color: var(--gabim);
+  font-family: var(--font-teksti);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.totali-shportes {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- 13. Fundi i faqes ---------- */
+.fundi {
+  background-color: var(--jeshile);
+  color: var(--e-bardhe);
+  padding: 2rem 0;
+  margin-top: 2rem;
+}
+
+.fundi-brenda {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--hapesira);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.fundi-kolone h2 {
+  margin-bottom: 0.5rem;
+  color: var(--e-bardhe);
+  font-family: var(--font-teksti);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fundi p {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- 14. Ekranet e mëdha (nga 700 px e lart) ---------- */
+@media (min-width: 700px) {
+  .fundi-brenda {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    align-items: center;
+  }
+
+  .rrjeta-departamente {
+    grid-template-columns: repeat(2, 1fr); /* 2 kolona → 2x2 */
+  }
+
+  .rrjeta-produkte {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pse-avena {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .baneri-brenda {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+/* Nga 1000 px e lart produktet shfaqen në 3 kolona */
+@media (min-width: 1000px) {
+  .rrjeta-produkte {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Ekranet shumë të vogla: pak më pak hapësirë anash */
+@media (max-width: 400px) {
+  :root {
+    --hapesira: 1rem;
+  }
+
+  .popup {
+    padding: 2.5rem 1rem 1rem;
+  }
+}
