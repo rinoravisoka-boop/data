@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Produkte për ata që stërviten: për forcë, rikuperim dhe hidratim.">
+  <title>Suplemente fitnesi | Avena</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="kalo-te-permbajtja" href="#permbajtja">Kalo te përmbajtja</a>
+
+  <header class="koka">
+    <div class="koka-brenda">
+      <a class="logo" href="index.html" aria-label="Avena, kthehu te ballina">
+        <svg class="logo-ikona" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+          <path d="M23 44 C 10 36, 6 20, 14 6 C 24 14, 28 30, 23 44 Z" fill="#4F6346"/>
+          <path d="M25 44 C 36 38, 43 26, 38 12 C 29 17, 23 30, 25 44 Z" fill="#9AAB8A"/>
+        </svg>
+        <span class="logo-teksti">Avena</span>
+      </a>
+      <nav class="menuja" aria-label="Menuja kryesore">
+        <ul>
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="farmaci.html">Farmaci</a></li>
+          <li><a href="mirembajtja-e-lekures.html">Mirëmbajtja e lëkurës</a></li>
+          <li><a href="vitamina.html">Vitamina</a></li>
+          <li><a href="suplemente.html" aria-current="page">Suplemente fitnesi</a></li>
+          <li><a href="profil.html">Profili im</a></li>
+          <li><button type="button" class="butoni-shporta" id="butoni-shporta">Shporta (<span id="numri-shportes">0</span>)</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="permbajtja">
+    <section class="hyrja-faqes">
+      <div class="permbajtesi">
+        <h1>Suplemente fitnesi</h1>
+        <p>Produkte për ata që stërviten: për forcë, rikuperim dhe hidratim. Ju ndihmojmë të zgjidhni vetëm atë që ju duhet vërtet.</p>
+      </div>
+    </section>
+
+    <section class="seksion" aria-labelledby="titulli-produkteve">
+      <div class="permbajtesi">
+        <h2 id="titulli-produkteve">Produktet</h2>
+
+        <div class="kerkimi">
+          <label for="fusha-kerkimit">Kërko produkt sipas emrit</label>
+          <div class="kerkimi-rreshti">
+            <input type="search" id="fusha-kerkimit" name="kerkimi" placeholder="p.sh. krem, vitamina…" autocomplete="off">
+            <button type="button" id="butoni-shfaq-te-gjitha" class="buton buton-dyte">Shfaq të gjitha</button>
+          </div>
+          <p id="mesazhi-kerkimit" class="mesazh-kerkimi" role="status" hidden>Nuk u gjet asnjë produkt</p>
+        </div>
+
+        <div class="rrjeta rrjeta-produkte" id="lista-produkteve">
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/proteine.png" alt="Proteinë hirre me vanilje" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Proteinë hirre me vanilje</h3>
+          <p>Pluhur proteine që përzihet me ujë ose qumësht pas stërvitjes, 24 g proteinë për racion.</p>
+          <p class="etiketa">Kategoria: Proteina</p>
+          <p class="cmimi">34,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/kreatine.png" alt="Kreatinë monohidrat" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Kreatinë monohidrat</h3>
+          <p>Pluhur pa shije që ndihmon forcën në ushtrimet e shkurtra dhe intensive.</p>
+          <p class="etiketa">Kategoria: Forcë</p>
+          <p class="cmimi">19,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/elektrolite.png" alt="Elektrolite pluhur me limon" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Elektrolite pluhur me limon</h3>
+          <p>Rikthen kripërat e humbura me djersë gjatë vrapimit ose ditëve të nxehta.</p>
+          <p class="etiketa">Kategoria: Hidratim</p>
+          <p class="cmimi">11,50 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/bar.png" alt="Bar proteinik me kakao" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Bar proteinik me kakao</h3>
+          <p>Ushqim i shpejtë me 20 g proteinë, i përshtatshëm për çantën e palestrës.</p>
+          <p class="etiketa">Kategoria: Ushqim i shpejtë</p>
+          <p class="cmimi">2,40 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/bcaa.png" alt="Aminoacide BCAA" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Aminoacide BCAA</h3>
+          <p>Pluhur me leucinë, izoleucinë dhe valinë për rikuperimin e muskujve.</p>
+          <p class="etiketa">Kategoria: Rikuperim</p>
+          <p class="cmimi">22,00 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/kolagjen.png" alt="Kolagjen për nyjet" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Kolagjen për nyjet</h3>
+          <p>Pluhur që përzihet në pije, për mbështetjen e nyjeve dhe ligamenteve.</p>
+          <p class="etiketa">Kategoria: Nyje dhe ligamente</p>
+          <p class="cmimi">24,60 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/peshqir-fitnesi.png" alt="Peshqir fitnesi nga mikrofibra" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Peshqir fitnesi nga mikrofibra</h3>
+          <p>I lehtë, thith djersën dhe thahet shpejt.</p>
+          <p class="etiketa">Kategoria: Peshqirë</p>
+          <p class="cmimi">7,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/peshqir-pambuku.png" alt="Peshqir palestre prej pambuku" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Peshqir palestre prej pambuku</h3>
+          <p>I butë dhe i trashë për stërvitje dhe dush.</p>
+          <p class="etiketa">Kategoria: Peshqirë</p>
+          <p class="cmimi">9,50 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/peshqir-ftohes.png" alt="Peshqir freskues" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Peshqir freskues</h3>
+          <p>Njomet, shtrydhet dhe jep freski gjatë stërvitjes.</p>
+          <p class="etiketa">Kategoria: Peshqirë</p>
+          <p class="cmimi">6,80 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/set-peshqiresh.png" alt="Set me 2 peshqirë fitnesi" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Set me 2 peshqirë fitnesi</h3>
+          <p>Një për duart dhe fytyrën, një për stolin.</p>
+          <p class="etiketa">Kategoria: Peshqirë</p>
+          <p class="cmimi">14,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/shaker.png" alt="Shaker 700 ml" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Shaker 700 ml</h3>
+          <p>Gotë me kapak për përzierjen e proteinës.</p>
+          <p class="etiketa">Kategoria: Pajisje</p>
+          <p class="cmimi">6,50 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/shishe-uji.png" alt="Shishe uji sportive" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Shishe uji sportive</h3>
+          <p>Shishe me vija matëse për hidratim.</p>
+          <p class="etiketa">Kategoria: Pajisje</p>
+          <p class="cmimi">8,20 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/proteine-cokollate.png" alt="Proteinë hirre me çokollatë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Proteinë hirre me çokollatë</h3>
+          <p>Proteinë për pas stërvitjes.</p>
+          <p class="etiketa">Kategoria: Proteina</p>
+          <p class="cmimi">34,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/proteine-vegane.png" alt="Proteinë bimore vegane" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Proteinë bimore vegane</h3>
+          <p>Proteinë nga bizelja dhe orizi, pa qumësht.</p>
+          <p class="etiketa">Kategoria: Proteina</p>
+          <p class="cmimi">31,50 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/gainer.png" alt="Gainer për masë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Gainer për masë</h3>
+          <p>Karbohidrate dhe proteina për kalori shtesë.</p>
+          <p class="etiketa">Kategoria: Proteina</p>
+          <p class="cmimi">38,00 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/glutamine.png" alt="Glutaminë pluhur" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Glutaminë pluhur</h3>
+          <p>Aminoacid që përdoret për rikuperim.</p>
+          <p class="etiketa">Kategoria: Aminoacide</p>
+          <p class="cmimi">17,80 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/beta-alanine.png" alt="Beta-alaninë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Beta-alaninë</h3>
+          <p>Përdoret për qëndrueshmëri në seri intensive.</p>
+          <p class="etiketa">Kategoria: Performancë</p>
+          <p class="cmimi">16,40 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/pre-workout.png" alt="Pre-workout me fruta pylli" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Pre-workout me fruta pylli</h3>
+          <p>Përmban kafeinë. Jo para gjumit.</p>
+          <p class="etiketa">Kategoria: Energji</p>
+          <p class="cmimi">24,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/l-carnitine.png" alt="L-karnitinë e lëngshme" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">L-karnitinë e lëngshme</h3>
+          <p>Lëng me shije limoni për para stërvitjes.</p>
+          <p class="etiketa">Kategoria: Energji</p>
+          <p class="cmimi">15,20 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/pije-izotonike.png" alt="Pije izotonike" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Pije izotonike</h3>
+          <p>Rikthen lëngjet dhe elektrolitet.</p>
+          <p class="etiketa">Kategoria: Hidratim</p>
+          <p class="cmimi">1,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/xhel-energji.png" alt="Xhel energjie" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Xhel energjie</h3>
+          <p>Energji e shpejtë për vrapim dhe çiklizëm.</p>
+          <p class="etiketa">Kategoria: Energji</p>
+          <p class="cmimi">1,80 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/bar-kikiriku.png" alt="Bar proteinik me kikirikë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Bar proteinik me kikirikë</h3>
+          <p>Meze me proteinë. Përmban kikirikë.</p>
+          <p class="etiketa">Kategoria: Snack</p>
+          <p class="cmimi">2,50 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/zma.png" alt="ZMA me zink dhe magnez" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">ZMA me zink dhe magnez</h3>
+          <p>Përzierje mineralesh për mbrëmje.</p>
+          <p class="etiketa">Kategoria: Kapsula</p>
+          <p class="cmimi">14,30 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/xhel-muskujsh.png" alt="Xhel freskues për muskuj" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Xhel freskues për muskuj</h3>
+          <p>Masazh freskues pas stërvitjes.</p>
+          <p class="etiketa">Kategoria: Rikuperim</p>
+          <p class="cmimi">8,70 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        </div>
+
+        <p class="shenim">Suplementet nuk zëvendësojnë ushqimin dhe gjumin. Nëse keni sëmundje kronike, pyesni mjekun para përdorimit.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="fundi">
+    <div class="fundi-brenda">
+      <div class="fundi-teksti">
+        <p><strong>Avena</strong> · farmaci e lagjes.</p>
+        <p>Për çdo ilaç lexoni fletëudhëzuesin dhe pyesni mjekun.</p>
+      </div>
+      <div class="fundi-kolone">
+        <h2>Adresa</h2>
+        <p>Rruga Maplewood 1428<br>Greenfield, NY 10458<br>(555) 019-4822</p>
+      </div>
+      <div class="fundi-kolone">
+        <h2>Orari i punës</h2>
+        <p>E hënë - E premte: 08:30 - 18:30<br>E shtunë: 09:00 - 16:00<br>E diel: 10:00 - 14:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shporta (pop-up) -->
+  <div class="sfondi-popup" id="sfondi-shportes" hidden>
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titulli-shportes">
+      <button type="button" class="buton-mbyll" id="butoni-mbyll-shporten" aria-label="Mbyll shportën">×</button>
+      <h2 id="titulli-shportes">Shporta ime</h2>
+      <div id="pjesa-shportes">
+      <p id="shporta-bosh">Shporta është bosh.</p>
+      <ul class="lista-shportes" id="lista-shportes"></ul>
+      <p class="totali-shportes" id="totali-shportes" hidden>Totali: <strong id="vlera-totalit"></strong></p>
+      <p class="shenim">Kjo është vetëm demonstrim: nuk ka pagesë dhe asgjë nuk dërgohet.</p>
+      <div class="butonat-shportes">
+        <button type="button" class="buton" id="butoni-blej-tani" hidden>Blej tani</button>
+        <button type="button" class="buton buton-dyte" id="butoni-zbraz-shporten" hidden>Zbraz shportën</button>
+      </div>
+      </div>
+
+      <div id="pjesa-blerjes" class="permbledhja" role="status" hidden>
+        <h3>Blerja u krye me sukses (demonstrim)</h3>
+        <p>Faleminderit! Ky është vetëm demonstrim: nuk u bë pagesë e vërtetë dhe asgjë nuk u dërgua.</p>
+        <button type="button" class="buton" id="butoni-mbyll-blerjen">Mbyll</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
