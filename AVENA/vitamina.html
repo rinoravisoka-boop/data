@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vitamina dhe minerale për periudhat kur trupi ka nevojë për pak ndihmë shtesë.">
+  <title>Vitamina | Avena</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="kalo-te-permbajtja" href="#permbajtja">Kalo te përmbajtja</a>
+
+  <header class="koka">
+    <div class="koka-brenda">
+      <a class="logo" href="index.html" aria-label="Avena, kthehu te ballina">
+        <svg class="logo-ikona" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false">
+          <path d="M23 44 C 10 36, 6 20, 14 6 C 24 14, 28 30, 23 44 Z" fill="#4F6346"/>
+          <path d="M25 44 C 36 38, 43 26, 38 12 C 29 17, 23 30, 25 44 Z" fill="#9AAB8A"/>
+        </svg>
+        <span class="logo-teksti">Avena</span>
+      </a>
+      <nav class="menuja" aria-label="Menuja kryesore">
+        <ul>
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="farmaci.html">Farmaci</a></li>
+          <li><a href="mirembajtja-e-lekures.html">Mirëmbajtja e lëkurës</a></li>
+          <li><a href="vitamina.html" aria-current="page">Vitamina</a></li>
+          <li><a href="suplemente.html">Suplemente fitnesi</a></li>
+          <li><a href="profil.html">Profili im</a></li>
+          <li><button type="button" class="butoni-shporta" id="butoni-shporta">Shporta (<span id="numri-shportes">0</span>)</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="permbajtja">
+    <section class="hyrja-faqes">
+      <div class="permbajtesi">
+        <h1>Vitamina</h1>
+        <p>Vitamina dhe minerale për periudhat kur trupi ka nevojë për pak ndihmë shtesë. Ne ju ndihmojmë të zgjidhni dozën e duhur.</p>
+      </div>
+    </section>
+
+    <section class="seksion" aria-labelledby="titulli-produkteve">
+      <div class="permbajtesi">
+        <h2 id="titulli-produkteve">Produktet</h2>
+
+        <div class="kerkimi">
+          <label for="fusha-kerkimit">Kërko produkt sipas emrit</label>
+          <div class="kerkimi-rreshti">
+            <input type="search" id="fusha-kerkimit" name="kerkimi" placeholder="p.sh. krem, vitamina…" autocomplete="off">
+            <button type="button" id="butoni-shfaq-te-gjitha" class="buton buton-dyte">Shfaq të gjitha</button>
+          </div>
+          <p id="mesazhi-kerkimit" class="mesazh-kerkimi" role="status" hidden>Nuk u gjet asnjë produkt</p>
+        </div>
+
+        <div class="rrjeta rrjeta-produkte" id="lista-produkteve">
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/d3.png" alt="Vitamina D3 1000 IU" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Vitamina D3 1000 IU</h3>
+          <p>Kapsula të vogla për kockat dhe imunitetin, sidomos në muajt me pak diell.</p>
+          <p class="etiketa">Kategoria: Kocka dhe imunitet</p>
+          <p class="cmimi">8,50 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/vitc.png" alt="Vitamina C 1000 mg shkumëzuese" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Vitamina C 1000 mg shkumëzuese</h3>
+          <p>Tableta që treten në ujë, me shije portokalli, për ditët e ftohta.</p>
+          <p class="etiketa">Kategoria: Imunitet</p>
+          <p class="cmimi">5,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/magnez.png" alt="Magnez me vitaminë B6" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Magnez me vitaminë B6</h3>
+          <p>Ndihmon kundër lodhjes dhe ngërçeve të muskujve, një tabletë në ditë.</p>
+          <p class="etiketa">Kategoria: Muskuj dhe nerva</p>
+          <p class="cmimi">9,70 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/bkompleks.png" alt="Kompleks vitaminash B" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Kompleks vitaminash B</h3>
+          <p>Tetë vitaminat e grupit B në një tabletë, për energji gjatë ditëve të ngarkuara.</p>
+          <p class="etiketa">Kategoria: Energji</p>
+          <p class="cmimi">7,40 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/hekur.png" alt="Hekur me acid folik" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Hekur me acid folik</h3>
+          <p>Për ata që kanë hekur të ulët në gjak, sipas këshillës së mjekut.</p>
+          <p class="etiketa">Kategoria: Gjak</p>
+          <p class="cmimi">10,20 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/omega.png" alt="Omega-3 nga vaji i peshkut" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Omega-3 nga vaji i peshkut</h3>
+          <p>Kapsula me EPA dhe DHA që mbështesin zemrën dhe trurin.</p>
+          <p class="etiketa">Kategoria: Zemër dhe tru</p>
+          <p class="cmimi">12,80 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/vit-a.png" alt="Vitamina A në kapsula" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Vitamina A në kapsula</h3>
+          <p>Kontribuon në shikimin dhe lëkurën normale.</p>
+          <p class="etiketa">Kategoria: Kapsula</p>
+          <p class="cmimi">7,20 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/vit-e.png" alt="Vitamina E 400 IU" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Vitamina E 400 IU</h3>
+          <p>Antioksidant që mbron qelizat.</p>
+          <p class="etiketa">Kategoria: Kapsula</p>
+          <p class="cmimi">8,10 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/zink.png" alt="Zink 15 mg" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Zink 15 mg</h3>
+          <p>Mbështet imunitetin dhe lëkurën.</p>
+          <p class="etiketa">Kategoria: Kokrra</p>
+          <p class="cmimi">6,30 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/kalcium.png" alt="Kalcium me vitaminë D" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Kalcium me vitaminë D</h3>
+          <p>Për kocka dhe dhëmbë të shëndetshëm.</p>
+          <p class="etiketa">Kategoria: Kokrra</p>
+          <p class="cmimi">9,40 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/multivitamina.png" alt="Multivitaminë për të rritur" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Multivitaminë për të rritur</h3>
+          <p>Përzierje ditore vitaminash dhe mineralesh.</p>
+          <p class="etiketa">Kategoria: Kokrra</p>
+          <p class="cmimi">10,90 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/biotin.png" alt="Biotinë për flokë dhe thonj" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Biotinë për flokë dhe thonj</h3>
+          <p>Kontribuon në flokë dhe lëkurë normale.</p>
+          <p class="etiketa">Kategoria: Kapsula</p>
+          <p class="cmimi">11,30 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/selen.png" alt="Selen 55 µg" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Selen 55 µg</h3>
+          <p>Mineral që ndihmon mbrojtjen e qelizave.</p>
+          <p class="etiketa">Kategoria: Kokrra</p>
+          <p class="cmimi">7,60 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/vit-k2.png" alt="Vitamina K2" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Vitamina K2</h3>
+          <p>Kontribuon në mbajtjen e kockave normale.</p>
+          <p class="etiketa">Kategoria: Kapsula</p>
+          <p class="cmimi">12,20 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/koenzima-q10.png" alt="Koenzima Q10" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Koenzima Q10</h3>
+          <p>Shtesë që përdoret për energjinë qelizore.</p>
+          <p class="etiketa">Kategoria: Kapsula</p>
+          <p class="cmimi">15,70 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/ekinacea.png" alt="Ekinacea për imunitet" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Ekinacea për imunitet</h3>
+          <p>Shtesë bimore për stinën e ftohjeve.</p>
+          <p class="etiketa">Kategoria: Kapsula</p>
+          <p class="cmimi">8,80 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/melatonin.png" alt="Melatoninë 1 mg" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Melatoninë 1 mg</h3>
+          <p>Ndihmon të bini në gjumë më lehtë.</p>
+          <p class="etiketa">Kategoria: Kokrra</p>
+          <p class="cmimi">9,00 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/gummy-vitc.png" alt="Kokrra xheli me vitaminë C" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Kokrra xheli me vitaminë C</h3>
+          <p>Vitaminë C në formë karamele me shije portokalli.</p>
+          <p class="etiketa">Kategoria: Kokrra</p>
+          <p class="cmimi">8,60 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/gummy-femije.png" alt="Multivitaminë xheli për fëmijë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Multivitaminë xheli për fëmijë</h3>
+          <p>Kokrra me shije frutash për fëmijë mbi 4 vjeç.</p>
+          <p class="etiketa">Kategoria: Fëmijë</p>
+          <p class="cmimi">10,40 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/shurup-multivit.png" alt="Shurup multivitaminash për fëmijë" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Shurup multivitaminash për fëmijë</h3>
+          <p>Vitamina në shurup për fëmijët që nuk gëlltisin tableta.</p>
+          <p class="etiketa">Kategoria: Shurup</p>
+          <p class="cmimi">9,80 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/shurup-hekuri.png" alt="Shurup hekuri" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Shurup hekuri</h3>
+          <p>Hekur i lëngshëm. Merret sipas këshillës së mjekut.</p>
+          <p class="etiketa">Kategoria: Shurup</p>
+          <p class="cmimi">10,60 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/shurup-imuniteti.png" alt="Shurup imuniteti me shtog" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Shurup imuniteti me shtog</h3>
+          <p>Shurup me shtog, vitaminë C dhe zink.</p>
+          <p class="etiketa">Kategoria: Shurup</p>
+          <p class="cmimi">9,30 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/vit-d-pika.png" alt="Vitamina D3 në pika" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Vitamina D3 në pika</h3>
+          <p>Pika të lehta për t'u dozuar.</p>
+          <p class="etiketa">Kategoria: Shurup dhe pika</p>
+          <p class="cmimi">7,70 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        <article class="kartela produkt">
+          <img class="produkt-foto" src="images/produkte/vit-b12.png" alt="Vitamina B12 1000 µg" width="900" height="675" loading="lazy">
+          <h3 class="produkt-titulli">Vitamina B12 1000 µg</h3>
+          <p>Kontribuon në uljen e lodhjes.</p>
+          <p class="etiketa">Kategoria: Kokrra</p>
+          <p class="cmimi">8,30 €</p>
+          <button type="button" class="buton buton-dyte shto-ne-shporte">Shto në shportë</button>
+        </article>
+        </div>
+
+        <p class="shenim">Vitaminat nuk zëvendësojnë ushqimin e larmishëm. Mos e kaloni dozën ditore të rekomanduar.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="fundi">
+    <div class="fundi-brenda">
+      <div class="fundi-teksti">
+        <p><strong>Avena</strong> · farmaci e lagjes.</p>
+        <p>Për çdo ilaç lexoni fletëudhëzuesin dhe pyesni mjekun.</p>
+      </div>
+      <div class="fundi-kolone">
+        <h2>Adresa</h2>
+        <p>Rruga Maplewood 1428<br>Greenfield, NY 10458<br>(555) 019-4822</p>
+      </div>
+      <div class="fundi-kolone">
+        <h2>Orari i punës</h2>
+        <p>E hënë - E premte: 08:30 - 18:30<br>E shtunë: 09:00 - 16:00<br>E diel: 10:00 - 14:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shporta (pop-up) -->
+  <div class="sfondi-popup" id="sfondi-shportes" hidden>
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titulli-shportes">
+      <button type="button" class="buton-mbyll" id="butoni-mbyll-shporten" aria-label="Mbyll shportën">×</button>
+      <h2 id="titulli-shportes">Shporta ime</h2>
+      <div id="pjesa-shportes">
+      <p id="shporta-bosh">Shporta është bosh.</p>
+      <ul class="lista-shportes" id="lista-shportes"></ul>
+      <p class="totali-shportes" id="totali-shportes" hidden>Totali: <strong id="vlera-totalit"></strong></p>
+      <p class="shenim">Kjo është vetëm demonstrim: nuk ka pagesë dhe asgjë nuk dërgohet.</p>
+      <div class="butonat-shportes">
+        <button type="button" class="buton" id="butoni-blej-tani" hidden>Blej tani</button>
+        <button type="button" class="buton buton-dyte" id="butoni-zbraz-shporten" hidden>Zbraz shportën</button>
+      </div>
+      </div>
+
+      <div id="pjesa-blerjes" class="permbledhja" role="status" hidden>
+        <h3>Blerja u krye me sukses (demonstrim)</h3>
+        <p>Faleminderit! Ky është vetëm demonstrim: nuk u bë pagesë e vërtetë dhe asgjë nuk u dërgua.</p>
+        <button type="button" class="buton" id="butoni-mbyll-blerjen">Mbyll</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
